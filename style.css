@@ -113,3 +113,9 @@ footer{margin-top:0}
 
 .r-play.main{background:var(--ink);color:#fff}
 .jeda{display:inline-block;width:10px;height:11px;border-left:3px solid;border-right:3px solid;box-sizing:border-box;vertical-align:-1px}
+
+/* Gambar sekolah transparan di latar beranda (warna latar tetap).
+   Simpan foto asli sebagai foto/sekolah.jpg; jika belum ada, gambar sekolah.svg yang tampil. */
+#beranda{position:relative;isolation:isolate}
+#beranda::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;pointer-events:none;
+  background:url("foto/sekolah.jpg") center/cover no-repeat,url("sekolah.svg") center bottom/min(100%,800px) auto no-repeat}
