@@ -107,3 +107,6 @@ footer{margin-top:0}
 @media(max-width:640px){#kontak .kontak a{flex:1;flex-direction:column;gap:4px;min-width:0;font-size:12px}}
 @media(max-width:360px){#kontak .kontak{gap:2px}#kontak .kontak a{font-size:11px}}
 @media(max-width:360px){nav{gap:0}nav a{padding:6px 8px}}
+
+#sbForm[hidden]{display:none}
+#sbForm input{flex:1;min-width:160px;font-size:16px;padding:8px}

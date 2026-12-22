@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bel Sekolah - SD Negeri Tanjung 03</title>
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-192.png">
 <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
@@ -15,6 +17,16 @@
 <main class="halaman-bel">
 <h1>Bel Sekolah</h1>
 <section id="bel" class="bel">
+    <div class="card">
+      <h2>Penyimpanan Online</h2>
+      <p class="small-muted" id="sbStatus" role="status">Memeriksa...</p>
+      <form id="sbForm" class="row" style="gap:8px;flex-wrap:wrap" hidden>
+        <input type="email" id="sbEmail" placeholder="Email admin" autocomplete="username" required>
+        <input type="password" id="sbSandi" placeholder="Kata sandi" autocomplete="current-password" required>
+        <button class="btn gold sm" type="submit">Masuk</button>
+      </form>
+      <button class="btn secondary sm" id="sbKeluar" type="button" hidden>Keluar</button>
+    </div>
     <div class="card bel-hero">
       <div class="bel-clock" id="belClock">--:--:--</div>
       <div class="bel-date" id="belDate"></div>
@@ -24,7 +36,7 @@
 
     <div class="card">
       <h2>Pengaturan Bel Otomatis</h2>
-      <p class="muted">Bel berbunyi otomatis sesuai jadwal selama halaman aplikasi ini <b>terbuka</b> di perangkat (laptop/HP/komputer sekolah). Pengaturan tersimpan di perangkat ini.</p>
+      <p class="muted">Bel berbunyi otomatis sesuai jadwal selama halaman aplikasi ini <b>terbuka</b> di perangkat (laptop/HP/komputer sekolah). Jadwal disimpan online (Supabase) dan dicadangkan di perangkat ini.</p>
 
       <div class="bel-setting">
         <div>

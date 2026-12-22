@@ -6,6 +6,8 @@
      Ganti file dengan nama yang sama untuk memakai musik bel sendiri.
 ============================================================================ */
 
+import { mulaiSync, berubah } from './sync.js';
+
 const LS_KEY = 'dhs_bel_v3';
 const LS_KEY_OLD = 'dhs_bel_v2';
 const LS_FIRED = 'dhs_bel_fired_v1';
@@ -98,7 +100,7 @@ let state = (() => {
 if (!Array.isArray(state.jadwal)) state.jadwal = defaultState().jadwal;
 if (!Array.isArray(state.hari)) state.hari = defaultState().hari;
 state.jadwal.forEach((it) => { if (it.rekaman === undefined) it.rekaman = recFor(it.teks); if (/^(masuk|istirahat|pulang)$/.test(it.rekaman)) it.rekaman = 'rek-' + it.rekaman; if (typeof it.bicara !== 'boolean') it.bicara = false; if (typeof it.teks !== 'string') it.teks = ''; });
-const persist = () => saveJSON(LS_KEY, state);
+const persist = () => { saveJSON(LS_KEY, state); berubah(); };
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, '0');
@@ -544,7 +546,21 @@ function bindControls() {
   $('belLogClear')?.addEventListener('click', clearLog);
 }
 
+let terapkan_lama = '';
 bindControls();
 renderDays(); renderJadwal(); renderLog(); updateAudioStatus(); pickVoice();
 tick();
 startTicker(tick);
+// Yang disinkronkan: jadwal, hari aktif, dan sakelar otomatis. Volume/suara tetap per perangkat.
+mulaiSync({
+  ambil: () => ({ aktif: state.aktif, hari: state.hari, jadwal: state.jadwal }),
+  terapkan: (d) => {
+    if (!d || !Array.isArray(d.jadwal) || !Array.isArray(d.hari)) return;
+    const baru = { aktif: !!d.aktif, hari: d.hari, jadwal: d.jadwal };
+    Object.assign(state, baru); saveJSON(LS_KEY, state);
+    const tampilan = JSON.stringify(baru);
+    if (tampilan === terapkan_lama) return;
+    terapkan_lama = tampilan;
+    $('belMaster').checked = state.aktif; renderDays(); renderJadwal(); renderClock();
+  },
+});
