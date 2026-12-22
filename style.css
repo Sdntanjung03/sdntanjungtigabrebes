@@ -110,3 +110,6 @@ footer{margin-top:0}
 
 #sbForm[hidden]{display:none}
 #sbForm input{flex:1;min-width:160px;font-size:16px;padding:8px}
+
+.r-play.main{background:var(--ink);color:#fff}
+.jeda{display:inline-block;width:10px;height:11px;border-left:3px solid;border-right:3px solid;box-sizing:border-box;vertical-align:-1px}

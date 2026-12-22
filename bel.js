@@ -218,8 +218,20 @@ async function playRec(key, token) {
 }
 
 let ringToken = 0;
+let sedangBunyi = null; // id jadwal yang sedang berbunyi
+function setTombol(b, on) {
+  b.innerHTML = on ? '<span class="jeda"></span>' : '▶';
+  b.title = on ? 'Hentikan' : 'Dengarkan';
+  b.setAttribute('aria-label', b.title);
+  b.classList.toggle('main', on);
+}
+function tandai(id) {
+  sedangBunyi = id;
+  document.querySelectorAll('.r-play').forEach((b) => setTombol(b, b.dataset.id === id));
+}
 function stopBell() {
   ringToken++;
+  tandai(null);
   playing.forEach((s) => { try { s.stop(); } catch { /* sudah berhenti */ } });
   playing.clear();
   if (synth) synth.cancel();
@@ -294,6 +306,9 @@ async function ringItem(it) {
   const r = await startSound(it.suara);
   if (!r) return false;
   const token = r.token;
+  tandai(it.id);
+  const selesai = () => { if (token === ringToken) tandai(null); };
+  if (!(it.bicara && it.teks)) r.ended.then(selesai);
   if (it.bicara && it.teks) {
     r.ended.then(async () => {
       if (token !== ringToken) return; // dihentikan / bel lain mulai
@@ -309,6 +324,7 @@ async function ringItem(it) {
         }
       }
       hero?.classList.remove('ringing');
+      selesai();
     });
   }
   return true;
@@ -475,7 +491,9 @@ function renderJadwal() {
     }));
     q('.r-talk').addEventListener('change', (e) => { it.bicara = e.target.checked; q('.r-text').disabled = !it.bicara; persist(); });
     q('.r-text').addEventListener('change', (e) => { it.teks = e.target.value.trim(); it.rekaman = recFor(it.teks); persist(); say('Teks pengumuman tersimpan'); });
-    q('.r-play').addEventListener('click', async () => { if (!(await ringItem(it))) say('Ketuk layar dulu untuk mengaktifkan audio, lalu coba lagi'); });
+    q('.r-play').dataset.id = it.id;
+    setTombol(q('.r-play'), sedangBunyi === it.id);
+    q('.r-play').addEventListener('click', async () => { if (sedangBunyi === it.id) stopBell(); else if (!(await ringItem(it))) say('Ketuk layar dulu untuk mengaktifkan audio, lalu coba lagi'); });
     q('.r-del').addEventListener('click', () => {
       if (!confirm(`Hapus jadwal "${it.label}"?`)) return;
       state.jadwal = state.jadwal.filter((x) => x !== it); persist(); renderJadwal(); renderClock();
