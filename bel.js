@@ -117,6 +117,25 @@ const AC = window.AudioContext || window.webkitAudioContext;
 const ctx = AC ? new AC() : null;
 const gain = ctx ? ctx.createGain() : null;
 if (gain) { gain.connect(ctx.destination); gain.gain.value = state.volume / 100; }
+// iOS: tetap bersuara walau tombol senyap aktif (iOS 16.4+)
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* */ }
+
+// Satu pemutar untuk lagu panjang; iOS hanya mengizinkan elemen yang pernah diputar lewat ketukan.
+const elStream = new Audio();
+let streamSiap = false;
+if (ctx) try { ctx.createMediaElementSource(elStream).connect(gain); } catch { /* */ }
+function bukaKunci() {
+  if (!ctx) return;
+  if (ctx.state !== 'running') ctx.resume().then(updateAudioStatus).catch(() => {});
+  try { const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); } catch { /* */ }
+  if (!streamSiap && !playing.size) {
+    streamSiap = true;
+    elStream.src = SOUNDS['raya-lagu'].file; elStream.muted = true;
+    elStream.play().then(() => { if (elStream.muted) elStream.pause(); }).catch(() => { streamSiap = false; });
+  }
+}
+['touchend', 'click', 'keydown'].forEach((ev) => document.addEventListener(ev, bukaKunci, { capture: true, passive: true }));
+
 const buffers = {};   // key -> AudioBuffer
 const loading = {};   // key -> Promise
 const playing = new Set(); // semua suara yang sedang berbunyi
@@ -136,6 +155,11 @@ function loadSound(key) {
 }
 const preloadAll = () => [...Object.keys(SOUNDS).filter((k) => SOUNDS[k].file && !SOUNDS[k].stream), ...Object.keys(REKAMAN)].forEach((k) => loadSound(k).catch(() => {}));
 
+// resume() di iOS bisa tidak pernah selesai, jadi dibatasi 1,5 detik
+async function lanjutkan() {
+  if (!ctx || ctx.state === 'running') return;
+  try { await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 1500))]); } catch { /* */ }
+}
 function audioReady() { return !!ctx && ctx.state === 'running'; }
 
 function updateAudioStatus() {
@@ -149,7 +173,7 @@ function updateAudioStatus() {
 // (termasuk saat login) sudah cukup untuk membuka kunci audio.
 async function unlockAudio() {
   if (!ctx) return;
-  try { if (ctx.state !== 'running') await ctx.resume(); } catch { /* diabaikan */ }
+  await lanjutkan();
   updateAudioStatus();
   if (audioReady()) preloadAll();
   if (synth && !unlockAudio.primed) { unlockAudio.primed = true; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch { /* */ } }
@@ -244,14 +268,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function playPart(key, token) {
   const def = SOUNDS[key] || {};
   if (def.stream) {
-    const el = new Audio(def.file);
-    el.preload = 'auto';
-    try { ctx.createMediaElementSource(el).connect(gain); } catch { el.volume = state.volume / 100; }
+    const el = elStream;
+    el.src = def.file; el.muted = false;
     let finish; const ended = new Promise((res) => { finish = res; });
     const wrap = { stop() { try { el.pause(); } catch { /* */ } finish(); } };
-    const selesai = () => { playing.delete(wrap); finish(); };
-    el.addEventListener('ended', selesai);
-    el.addEventListener('error', selesai);
+    const selesai = () => { el.onended = el.onerror = null; playing.delete(wrap); finish(); };
+    el.onended = selesai; el.onerror = selesai;
     playing.add(wrap); // didaftarkan sebelum diputar, agar bisa dihentikan saat masih memuat
     try { await el.play(); } catch { playing.delete(wrap); return token === ringToken ? null : { ended }; }
     if (token !== ringToken) wrap.stop();
@@ -274,7 +296,7 @@ async function playPart(key, token) {
 // Memulai bunyi (satu berkas atau urutan berkas); mengembalikan { ended, token } atau null jika gagal.
 async function startSound(key) {
   if (!ctx) { say('Peramban ini tidak mendukung audio'); return null; }
-  if (ctx.state !== 'running') { try { await ctx.resume(); } catch { /* */ } }
+  await lanjutkan();
   updateAudioStatus();
   if (!audioReady()) return null;
   const parts = (SOUNDS[key] && SOUNDS[key].parts) || [key];
