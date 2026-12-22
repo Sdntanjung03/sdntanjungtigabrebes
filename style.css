@@ -98,3 +98,6 @@ footer{background:transparent;color:var(--muted)}
 #kontak{color:#fff;padding-bottom:28px;border-image:linear-gradient(150deg,#0f1b3d,#243b80) fill 0//0 100vw}
 .kontak a{color:var(--ink)}
 footer{margin-top:0}
+/* Kontak: tanpa kotak, hanya ikon putih dan keterangan */
+#kontak .kontak a{color:#fff;background:none;border:0;border-radius:0;box-shadow:none;padding:8px 0}
+#kontak .kontak i{background:none;width:32px;height:32px;border-radius:0;font-size:28px}
