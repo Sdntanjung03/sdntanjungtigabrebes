@@ -117,7 +117,7 @@ const gain = ctx ? ctx.createGain() : null;
 if (gain) { gain.connect(ctx.destination); gain.gain.value = state.volume / 100; }
 const buffers = {};   // key -> AudioBuffer
 const loading = {};   // key -> Promise
-let current = null;   // { src, ending }
+const playing = new Set(); // semua suara yang sedang berbunyi
 
 function loadSound(key) {
   const file = REKAMAN[key] || (SOUNDS[key] && SOUNDS[key].file);
@@ -182,6 +182,7 @@ if (synth) { pickVoice(); synth.addEventListener?.('voiceschanged', pickVoice); 
 // Hasil: 'ok' (terdengar) | 'silent' (tidak mulai bersuara) | 'error' | 'none' (tidak ada suara Indonesia)
 let curUtter = null; // simpan referensi agar tidak dibuang garbage collector (bug Chrome)
 function speak(text) {
+  const token = ringToken;
   return new Promise((resolve) => {
     if (!synth || !text || !idVoice) return resolve('none');
     try { if (synth.speaking || synth.pending) synth.cancel(); if (synth.paused) synth.resume(); } catch { /* */ }
@@ -196,7 +197,7 @@ function speak(text) {
     u.onerror = () => finish('error');
     t1 = setTimeout(() => { if (!started) { try { synth.cancel(); } catch { /* */ } finish('silent'); } }, 3500);
     t2 = setTimeout(() => finish(started ? 'ok' : 'silent'), 45000);
-    setTimeout(() => { try { synth.speak(u); } catch { finish('error'); } }, 80);
+    setTimeout(() => { if (token !== ringToken) return finish('error'); try { synth.speak(u); } catch { finish('error'); } }, 80);
   });
 }
 
@@ -208,16 +209,17 @@ async function playRec(key, token) {
   if (token !== ringToken) return false;
   const src = ctx.createBufferSource();
   src.buffer = buf; src.connect(gain);
-  current = { src };
+  playing.add(src);
   await new Promise((res) => { src.onended = res; src.start(); });
-  if (current && current.src === src) current = null;
+  playing.delete(src);
   return true;
 }
 
 let ringToken = 0;
 function stopBell() {
   ringToken++;
-  if (current) { try { current.src.stop(); } catch { /* sudah berhenti */ } current = null; }
+  playing.forEach((s) => { try { s.stop(); } catch { /* sudah berhenti */ } });
+  playing.clear();
   if (synth) synth.cancel();
   $('bel')?.querySelector('.bel-hero')?.classList.remove('ringing');
 }
@@ -225,7 +227,7 @@ function stopBell() {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Memutar satu berkas. Mengembalikan { ended } begitu suara mulai terdengar, atau null jika gagal.
-async function playPart(key) {
+async function playPart(key, token) {
   const def = SOUNDS[key] || {};
   if (def.stream) {
     const el = new Audio(def.file);
@@ -233,22 +235,25 @@ async function playPart(key) {
     try { ctx.createMediaElementSource(el).connect(gain); } catch { el.volume = state.volume / 100; }
     let finish; const ended = new Promise((res) => { finish = res; });
     const wrap = { stop() { try { el.pause(); } catch { /* */ } finish(); } };
-    el.addEventListener('ended', () => { if (current && current.src === wrap) current = null; finish(); });
-    el.addEventListener('error', () => { if (current && current.src === wrap) current = null; finish(); });
-    try { await el.play(); } catch { return null; }
-    current = { src: wrap };
+    const selesai = () => { playing.delete(wrap); finish(); };
+    el.addEventListener('ended', selesai);
+    el.addEventListener('error', selesai);
+    playing.add(wrap); // didaftarkan sebelum diputar, agar bisa dihentikan saat masih memuat
+    try { await el.play(); } catch { playing.delete(wrap); return token === ringToken ? null : { ended }; }
+    if (token !== ringToken) wrap.stop();
     return { ended };
   }
   let buf;
   try { buf = await loadSound(key); }
   catch (e) { say('Gagal memuat suara bel: ' + e.message); return null; }
+  if (token !== ringToken) return { ended: Promise.resolve() }; // dihentikan saat masih memuat
   const src = ctx.createBufferSource();
   src.buffer = buf; src.connect(gain);
   const ended = new Promise((res) => {
-    src.onended = () => { if (current && current.src === src) current = null; res(); };
+    src.onended = () => { playing.delete(src); res(); };
   });
   src.start();
-  current = { src };
+  playing.add(src);
   return { ended };
 }
 
@@ -263,7 +268,7 @@ async function startSound(key) {
   const token = ringToken;
   const hero = $('bel')?.querySelector('.bel-hero');
   hero?.classList.add('ringing');
-  const first = await playPart(parts[0]);
+  const first = await playPart(parts[0], token);
   if (!first) { hero?.classList.remove('ringing'); return null; }
   const ended = (async () => {
     let cur = first;
@@ -272,7 +277,7 @@ async function startSound(key) {
       if (i === parts.length || token !== ringToken) break;
       await sleep(GAP_MS);
       if (token !== ringToken) break;
-      cur = await playPart(parts[i]);
+      cur = await playPart(parts[i], token);
       if (!cur) break;
     }
     if (token === ringToken) hero?.classList.remove('ringing');
@@ -535,7 +540,7 @@ function bindControls() {
     if (!confirm('Kembalikan jadwal ke bawaan?')) return;
     state.jadwal = defaultState().jadwal; persist(); renderJadwal(); renderClock(); say('Jadwal dikembalikan ke bawaan');
   });
-  $('belStop').addEventListener('click', stopBell);
+  $('belStop').addEventListener('click', () => { stopBell(); say('Bel dihentikan'); });
   $('belLogClear')?.addEventListener('click', clearLog);
 }
 

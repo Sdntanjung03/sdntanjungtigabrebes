@@ -1,5 +1,5 @@
-// Alamat bersih untuk menu di satu halaman: /beranda, /profil, /kontak
-const bagian = ['beranda', 'profil', 'kontak'];
+// Alamat bersih untuk menu di satu halaman: /beranda, /profil, /galeri, /kontak
+const bagian = ['beranda', 'profil', 'galeri', 'kontak'];
 
 function geser(nama) {
   if (nama === 'beranda') window.scrollTo(0, 0);
