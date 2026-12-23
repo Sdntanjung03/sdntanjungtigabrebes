@@ -102,9 +102,9 @@ footer{margin-top:0}
 #kontak .kontak a{color:#fff;background:none;border:0;border-radius:0;box-shadow:none;padding:8px 0}
 #kontak .kontak i{background:none;width:32px;height:32px;border-radius:0;font-size:28px}
 /* Kontak berjejer ke samping */
-#kontak .kontak{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:8px}
+#kontak .kontak{display:flex;flex-wrap:nowrap;justify-content:center;gap:28px}
 #kontak .kontak a{gap:8px}
-@media(max-width:640px){#kontak .kontak a{flex:1;flex-direction:column;gap:4px;min-width:0;font-size:12px}}
+@media(max-width:640px){#kontak .kontak{gap:8px}#kontak .kontak a{flex:1;flex-direction:column;gap:4px;min-width:0;font-size:12px}}
 @media(max-width:360px){#kontak .kontak{gap:2px}#kontak .kontak a{font-size:11px}}
 @media(max-width:360px){nav{gap:0}nav a{padding:6px 8px}}
 
