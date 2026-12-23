@@ -7,6 +7,13 @@
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="style.css?v=5">
+<style>
+/* Judul beranda dan alamat pas di mobile */
+.hero h1{font-size:clamp(1.25rem,6.6vw,3.5rem);text-wrap:balance}
+.alamat{white-space:nowrap;font-size:clamp(12px,3.6vw,16px)}
+.hp{display:none}
+@media(max-width:760px){.lengkap{display:none}.hp{display:inline}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -23,7 +30,7 @@
   <h2>Profil sekolah</h2>
   <!-- Ganti teks di bawah dengan visi dan misi resmi sekolah -->
   <h3>Visi</h3><p>Terwujudnya Peserta Didik yang Religius, Berakhlak Mulia, Terampil dan Berprestasi</p>
-  <h3>Misi</h3><ul><li>Mempersiapkan peserta didik beriman, bertaqwa, dan berakhlak mulia.</li><li>Mendorong peserta didik untuk lebih aktif, kreatif, terampil dan disiplin.</li><li>Menciptakan suasana pembelajaran dan bimbingan yang aktif, kreatid, efektif, dan menyenangkan untuk dapat mendapatkan prestasi akademik dan no akademik.</li></ul>
+  <h3>Misi</h3><ul><li>Mempersiapkan peserta didik beriman, bertaqwa, dan berakhlak mulia.</li><li>Mendorong peserta didik untuk lebih aktif, kreatif, terampil dan disiplin.</li><li>Menciptakan suasana pembelajaran dan bimbingan yang aktif, kreatif, efektif, dan menyenangkan untuk mencapai prestasi akademik dan non-akademik.</li></ul>
 </section>
 <section id="galeri">
   <h2>Galeri</h2>
@@ -37,7 +44,7 @@
     <figure><div><img src="foto/foto6.jpg" alt="Foto kegiatan 6" onerror="this.remove()"></div><figcaption>Kegiatan 6</figcaption></figure>
   </div>
 </section>
-  <section id="kontak">
+<section id="kontak">
   <h2>Kontak</h2>
   <!-- Ganti href dan teks di bawah dengan akun resmi. Contoh: mailto:alamat@email, https://instagram.com/akun, https://wa.me/62812xxxxxxx -->
   <div class="kontak">
@@ -50,7 +57,7 @@
   <p class="alamat">Jl. Cendrawasih No. 54, Tanjung<span class="lengkap">, Kec. Tanjung, Kab.</span><span class="hp">,</span> Brebes<span class="lengkap">, Jawa Tengah</span> 52254</p>
 </section>
 </main>
-<footer>@2027 SD Negeri Tanjung 03</footer>
+<footer>&copy; 2027 SD Negeri Tanjung 03</footer>
 <script src="menu.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
