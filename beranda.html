@@ -6,31 +6,50 @@
 <title>SD Negeri Tanjung 03</title>
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=5">
-<style>
-/* Judul beranda dan alamat pas di mobile */
-.hero h1{font-size:clamp(1.25rem,6.6vw,3.5rem);text-wrap:balance}
-.alamat{white-space:nowrap;font-size:clamp(12px,3.6vw,16px)}
-.hp{display:none}
-@media(max-width:760px){.lengkap{display:none}.hp{display:inline}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="beranda.css">
 </head>
 <body>
 <header class="top">
-  <a href="beranda" class="brand"><img src="logo.png" alt="Logo sekolah"><span>SD Negeri Tanjung 03</span></a>
-  <nav><a href="beranda">Beranda</a><a href="profil">Profil</a><a href="galeri">Galeri</a><div class="drop"><a href="kontak" aria-haspopup="true">Kontak ▾</a><div class="menu"><a href="kontak">Kontak</a><a href="bel">Bel Sekolah</a></div></div></nav>
+<a href="beranda" class="brand"><img src="logo.png" alt="Logo sekolah"><span>SD Negeri Tanjung 03</span></a>
+<button class="burger" aria-label="Buka menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+<nav><a href="beranda">Beranda</a><a href="profil">Profil Sekolah</a><a href="#guru">Guru &amp; Staf</a>
+<div class="drop"><button type="button">Informasi <i class="fa-solid fa-chevron-down"></i></button><div class="menu"><a href="#pengumuman">Pengumuman</a><a href="#agenda">Agenda</a><a href="#prestasi">Prestasi</a><a href="#ekskul">Ekstrakurikuler</a><a href="#fasilitas">Fasilitas</a><a href="bel">Bel Sekolah</a></div></div>
+<a href="galeri">Galeri</a><a href="kontak">Kontak</a><a href="#spmb" class="daftar">Daftar SPMB</a></nav>
 </header>
-<div id="beranda" class="hero">
-  <img src="logo.png" alt="">
-  <h1>SD NEGERI TANJUNG 03</h1>
-  <p>Negata Grind Today, Shine Tomorrow.</p>
-</div>
+<div id="beranda" class="hero"><div class="slide on" style="background-image:url('foto/sekolah.jpg'),url('foto/sekolah.jpg')"><div class="isi"><span class="badge">SPMB Tahun Ajaran 2027/2028</span><h1 class="judul">Belajar Hari Ini, Bersinar Esok Hari</h1><p>Sekolah dasar negeri di Tanjung, Brebes, tempat anak tumbuh religius, berakhlak mulia, terampil, dan berprestasi.</p><a class="btn gold" href="#spmb">Daftar Sekarang <i class="fa-solid fa-arrow-right"></i></a><a class="btn kaca" href="#profil">Profil Sekolah</a></div></div><div class="slide" style="background-image:url('foto/foto1.jpg'),url('foto/sekolah.jpg')"><div class="isi"><span class="badge">SPMB Tahun Ajaran 2027/2028</span><h2 class="judul">Berkarakter dan Berakhlak Mulia</h2><p>Pembiasaan ibadah, disiplin, dan sopan santun dalam kegiatan sekolah sehari-hari.</p><a class="btn gold" href="#spmb">Daftar Sekarang <i class="fa-solid fa-arrow-right"></i></a><a class="btn kaca" href="#profil">Profil Sekolah</a></div></div><div class="slide" style="background-image:url('foto/foto2.jpg'),url('foto/sekolah.jpg')"><div class="isi"><span class="badge">SPMB Tahun Ajaran 2027/2028</span><h2 class="judul">Aktif, Kreatif, dan Berprestasi</h2><p>Pembelajaran yang menyenangkan untuk prestasi akademik dan non-akademik.</p><a class="btn gold" href="#spmb">Daftar Sekarang <i class="fa-solid fa-arrow-right"></i></a><a class="btn kaca" href="#profil">Profil Sekolah</a></div></div><div class="titik"><button aria-label="Slide 1" class=on></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div></div>
+<!-- Ganti tanda — dengan angka resmi sekolah -->
+<div class="stat"><div><i class="fa-solid fa-users" aria-hidden="true"></i><b>—</b><span>Total Siswa</span></div><div><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i><b>—</b><span>Tenaga Pendidik</span></div><div><i class="fa-solid fa-calendar" aria-hidden="true"></i><b>—</b><span>Tahun Berdiri</span></div><div><i class="fa-solid fa-layer-group" aria-hidden="true"></i><b>—</b><span>Rombongan Belajar</span></div></div>
 <main>
 <section id="profil">
   <h2>Profil sekolah</h2>
   <!-- Ganti teks di bawah dengan visi dan misi resmi sekolah -->
   <h3>Visi</h3><p>Terwujudnya Peserta Didik yang Religius, Berakhlak Mulia, Terampil dan Berprestasi</p>
   <h3>Misi</h3><ul><li>Mempersiapkan peserta didik beriman, bertaqwa, dan berakhlak mulia.</li><li>Mendorong peserta didik untuk lebih aktif, kreatif, terampil dan disiplin.</li><li>Menciptakan suasana pembelajaran dan bimbingan yang aktif, kreatif, efektif, dan menyenangkan untuk mencapai prestasi akademik dan non-akademik.</li></ul>
+</section>
+<section id="guru">
+<h2>Guru &amp; Staf</h2>
+<div class="kartu"><article><i class="fa-solid fa-user-tie" aria-hidden="true"></i><h3>Kepala Sekolah</h3><p>Nama belum diisi</p></article><article><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i><h3>Guru Kelas 1–6</h3><p>Nama belum diisi</p></article><article><i class="fa-solid fa-book-quran" aria-hidden="true"></i><h3>Guru PAI</h3><p>Nama belum diisi</p></article><article><i class="fa-solid fa-person-running" aria-hidden="true"></i><h3>Guru PJOK</h3><p>Nama belum diisi</p></article><article><i class="fa-solid fa-laptop" aria-hidden="true"></i><h3>Operator Sekolah</h3><p>Nama belum diisi</p></article><article><i class="fa-solid fa-broom" aria-hidden="true"></i><h3>Penjaga Sekolah</h3><p>Nama belum diisi</p></article></div>
+</section>
+<section id="pengumuman">
+<h2>Pengumuman</h2>
+<div class="kartu"><article><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><h3>SPMB 2027/2028</h3><p>Jadwal pendaftaran akan diumumkan di halaman ini.</p></article></div>
+</section>
+<section id="agenda">
+<h2>Agenda Sekolah</h2>
+<div class="kartu"><article><i class="fa-solid fa-flag" aria-hidden="true"></i><h3>Upacara Bendera</h3><p>Setiap hari Senin.</p></article><article><i class="fa-solid fa-file-pen" aria-hidden="true"></i><h3>Penilaian Sumatif</h3><p>Tanggal belum diisi.</p></article><article><i class="fa-solid fa-book-open" aria-hidden="true"></i><h3>Pembagian Rapor</h3><p>Tanggal belum diisi.</p></article></div>
+</section>
+<section id="prestasi">
+<h2>Prestasi</h2>
+<div class="kartu"><article><i class="fa-solid fa-trophy" aria-hidden="true"></i><h3>Prestasi Akademik</h3><p>Data belum diisi.</p></article><article><i class="fa-solid fa-medal" aria-hidden="true"></i><h3>Prestasi Non-Akademik</h3><p>Data belum diisi.</p></article></div>
+</section>
+<section id="ekskul">
+<h2>Ekstrakurikuler</h2>
+<div class="kartu"><article><i class="fa-solid fa-campground" aria-hidden="true"></i><h3>Pramuka</h3><p>Melatih kemandirian dan kerja sama.</p></article><article><i class="fa-solid fa-book-quran" aria-hidden="true"></i><h3>BTQ</h3><p>Baca tulis Al-Qur’an.</p></article><article><i class="fa-solid fa-futbol" aria-hidden="true"></i><h3>Olahraga</h3><p>Kebugaran dan sportivitas.</p></article><article><i class="fa-solid fa-music" aria-hidden="true"></i><h3>Seni</h3><p>Tari, musik, dan menggambar.</p></article></div>
+</section>
+<section id="fasilitas">
+<h2>Fasilitas</h2>
+<div class="kartu"><article><i class="fa-solid fa-school" aria-hidden="true"></i><h3>Ruang Kelas</h3><p>Tempat belajar siswa.</p></article><article><i class="fa-solid fa-book" aria-hidden="true"></i><h3>Perpustakaan</h3><p>Sumber bacaan dan literasi.</p></article><article><i class="fa-solid fa-kit-medical" aria-hidden="true"></i><h3>UKS</h3><p>Layanan kesehatan siswa.</p></article><article><i class="fa-solid fa-mosque" aria-hidden="true"></i><h3>Tempat Ibadah</h3><p>Pembiasaan ibadah.</p></article></div>
 </section>
 <section id="galeri">
   <h2>Galeri</h2>
@@ -44,6 +63,11 @@
     <figure><div><img src="foto/foto6.jpg" alt="Foto kegiatan 6" onerror="this.remove()"></div><figcaption>Kegiatan 6</figcaption></figure>
   </div>
 </section>
+<section id="spmb">
+<h2>Daftar SPMB</h2>
+<div class="kartu"><article><i class="fa-solid fa-child" aria-hidden="true"></i><h3>Usia</h3><p>Diutamakan 7 tahun, paling rendah 6 tahun per 1 Juli.</p></article><article><i class="fa-solid fa-file-lines" aria-hidden="true"></i><h3>Berkas</h3><p>Akta kelahiran dan Kartu Keluarga.</p></article><article><i class="fa-solid fa-circle-question" aria-hidden="true"></i><h3>Informasi</h3><p>Jadwal dan ketentuan lengkap mengikuti pengumuman resmi.</p></article></div><p><a class="btn gold" href="https://wa.me/6283838450617?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20SPMB%202027%2F2028" target="_blank" rel="noopener">Tanya Pendaftaran via WhatsApp</a></p>
+</section>
+</main>
 <section id="kontak">
   <h2>Kontak</h2>
   <!-- Ganti href dan teks di bawah dengan akun resmi. Contoh: mailto:alamat@email, https://instagram.com/akun, https://wa.me/62812xxxxxxx -->
@@ -56,8 +80,17 @@
   </div>
   <p class="alamat">Jl. Cendrawasih No. 54, Tanjung<span class="lengkap">, Kec. Tanjung, Kab.</span><span class="hp">,</span> Brebes<span class="lengkap">, Jawa Tengah</span> 52254</p>
 </section>
-</main>
 <footer>&copy; 2027 SD Negeri Tanjung 03</footer>
+<script>
+const slide=document.querySelectorAll('.slide'),titik=document.querySelectorAll('.titik button');let ke=0;
+function tampil(n){ke=n;slide.forEach((s,i)=>s.classList.toggle('on',i===n));titik.forEach((t,i)=>t.classList.toggle('on',i===n))}
+titik.forEach((t,i)=>t.onclick=()=>tampil(i));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>tampil((ke+1)%slide.length),6000);
+const burger=document.querySelector('.burger'),menu=document.querySelector('nav');
+const buka=v=>{menu.classList.toggle('buka',v);burger.setAttribute('aria-expanded',v)};
+burger.onclick=()=>buka(!menu.classList.contains('buka'));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))buka(false)});
+</script>
 <script src="menu.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
