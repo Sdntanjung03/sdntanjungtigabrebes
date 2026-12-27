@@ -1,5 +1,5 @@
-// Alamat bersih untuk menu di satu halaman: /beranda, /profil, /galeri, /kontak
-const bagian = ['beranda', 'profil', 'galeri', 'kontak'];
+// Alamat bersih untuk menu di satu halaman: /beranda, /profil, /galeri, /kontak, /spmb
+const bagian = ['beranda', 'profil', 'spmb', 'galeri', 'kontak'];
 
 function geser(nama) {
   if (nama === 'beranda') window.scrollTo(0, 0);
@@ -12,7 +12,7 @@ document.querySelectorAll('a[href]').forEach(a => {
   a.addEventListener('click', e => {
     if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    history.pushState(null, '', nama);
+    try { history.pushState(null, '', nama); } catch {} // gagal jika dibuka langsung dari file
     geser(nama);
   });
 });
@@ -26,6 +26,6 @@ addEventListener('popstate', () => {
 // Datang dari profil.html, kontak.html, atau tautan lama (#profil, #kontak)
 const awal = location.hash.slice(1);
 if (bagian.includes(awal)) {
-  history.replaceState(null, '', awal);
+  try { history.replaceState(null, '', awal); } catch {}
   addEventListener('load', () => geser(awal));
 }
